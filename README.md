@@ -3,6 +3,11 @@
 </p>
 
 <h1 align="center">Prep Time</h1>
+<p align="center">
+  <img src="https://img.shields.io/github/v/release/mahtamun-hoque-fahim/prep-time?style=flat-square&color=0052FF" alt="Version">
+  <img src="https://img.shields.io/github/license/mahtamun-hoque-fahim/prep-time?style=flat-square" alt="License">
+  <img src="https://img.shields.io/github/stars/mahtamun-hoque-fahim/prep-time?style=flat-square" alt="Stars">
+</p>
 <p align="center"><b>A debate time keeper for Android.</b><br>
 Set up a round once, then press Start for each speaker. Prep Time rings a bell the whole room can hear.</p>
 
