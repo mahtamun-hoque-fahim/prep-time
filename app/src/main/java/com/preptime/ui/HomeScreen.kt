@@ -54,12 +54,15 @@ import com.preptime.data.store
 import com.preptime.model.Template
 import com.preptime.model.formatClock
 import com.preptime.ui.theme.Swatches
+import com.preptime.update.Updater
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(onOpen: (id: String) -> Unit, onEdit: (id: String?) -> Unit) {
-    val store = LocalContext.current.store
+    val context = LocalContext.current
+    val store = context.store
+    val update by Updater.ready.collectAsStateWithLifecycle()
     val templates by store.templates.collectAsStateWithLifecycle(emptyList())
     val settings by store.settings.collectAsStateWithLifecycle(Settings())
     var showSettings by remember { mutableStateOf(false) }
@@ -124,6 +127,21 @@ fun HomeScreen(onOpen: (id: String) -> Unit, onEdit: (id: String?) -> Unit) {
                 TextButton(onClick = { scope.launch { store.delete(t.id) }; deleting = null }) { Text("Delete") }
             },
             dismissButton = { TextButton(onClick = { deleting = null }) { Text("Cancel") } },
+        )
+    }
+
+    // Only here, never on the timer screen: installing closes the app.
+    update?.let { r ->
+        AlertDialog(
+            onDismissRequest = Updater::dismiss,
+            title = { Text("Prep Time ${r.versionName} is ready") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    r.notes.forEach { Text("• $it", style = MaterialTheme.typography.bodyMedium) }
+                }
+            },
+            confirmButton = { TextButton(onClick = { Updater.dismiss(); Updater.install(context) }) { Text("Install") } },
+            dismissButton = { TextButton(onClick = Updater::dismiss) { Text("Later") } },
         )
     }
 

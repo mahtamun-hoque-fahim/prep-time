@@ -7,7 +7,7 @@
 Set up a round once, then press Start for each speaker. Prep Time rings a bell the whole room can hear.</p>
 
 <p align="center">
-  <a href="https://github.com/mahtamun-hoque-fahim/prep-time/raw/main/release/PrepTime-1.1.apk"><b>⬇ Download Prep Time 1.1 (APK, 2.9 MB)</b></a>
+  <a href="https://github.com/mahtamun-hoque-fahim/prep-time/raw/main/release/PrepTime-1.2.apk"><b>⬇ Download Prep Time 1.2 (APK)</b></a>
 </p>
 
 ---
@@ -21,7 +21,8 @@ Keeping time at a debate is busy work. Speakers change quickly, the room needs t
 - **A bell everyone hears.** Warning bells ring once. When time is up, the bell keeps ringing until you stop it, so speakers can't pretend they didn't hear it.
 - **Grant extra time in a tap.** +15s, +30s, +45s, +1m, +2m, or any number of seconds.
 - **The countdown follows you.** Switch to another app and the time keeps ticking in a small pill at the top of the screen, like the Clock app's timer (Android 16).
-- **Works offline, no account, no ads.**
+- **Updates itself.** New versions download in the background; tap **Install** when asked.
+- **Works offline, no account, no ads.** The internet is only used to check for updates.
 
 ## Screenshots
 
@@ -35,14 +36,23 @@ Keeping time at a debate is busy work. Speakers change quickly, the room needs t
 
 ## Install
 
-1. On your Android phone, open the **[download link](https://github.com/mahtamun-hoque-fahim/prep-time/raw/main/release/PrepTime-1.1.apk)**.
-2. Open the downloaded `PrepTime-1.1.apk`.
+1. On your Android phone, open the **[download link](https://github.com/mahtamun-hoque-fahim/prep-time/raw/main/release/PrepTime-1.2.apk)**.
+2. Open the downloaded `PrepTime-1.2.apk`.
 3. If Android asks, allow your browser or file manager to **install unknown apps**, then tap **Install**.
 4. Open Prep Time and tap **Allow** when it asks to send notifications. That's what shows the countdown pill.
 
 Needs Android 9 or newer. The countdown pill needs Android 16; older phones show a regular notification with the countdown instead.
 
-**Already have 1.0?** Install 1.1 the same way. It updates in place and keeps your debates.
+**Already have 1.0 or 1.1?** Install 1.2 the same way, once. It updates in place and keeps your debates. From 1.2 on, Prep Time updates itself.
+
+## What's new
+
+### 1.2
+- **Automatic updates.** Prep Time checks for a new version each time you open it and downloads it in the background. When it's ready, the home screen asks you to **Install** or wait until **Later**. It never interrupts a running timer.
+- The first update asks Android for permission to install apps from Prep Time; allow it once. After that, on Android 12 and newer, updates install without the extra prompt.
+
+### 1.1
+- Live countdown pill in the status bar (Android 16).
 
 ## How to use it
 
@@ -87,6 +97,8 @@ Kotlin, Jetpack Compose and Material 3, built with Gradle.
 ./gradlew assembleDebug        # debug APK in app/build/outputs/apk/debug/
 ./gradlew testDebugUnitTest    # unit tests for the timer logic
 ```
+
+**Publishing an update:** bump `versionCode` and `versionName` in `app/build.gradle.kts`, put the signed APK in `release/`, and update `release/latest.json` (version code, name, APK link, notes). Installed apps read that file from `main`, so the update goes live when it is pushed. Every release must be signed with the same key, or Android refuses the update.
 
 Release builds are signed using a `keystore.properties` file in the project root. The file is kept out of git; without it, release builds come out unsigned.
 

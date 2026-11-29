@@ -1,0 +1,9 @@
+{
+  "versionCode": 3,
+  "versionName": "1.2",
+  "apk": "https://raw.githubusercontent.com/mahtamun-hoque-fahim/prep-time/main/release/PrepTime-1.2.apk",
+  "notes": [
+    "Prep Time now checks for updates on its own and downloads them in the background.",
+    "When an update is ready, tap Install on the home screen. From then on, updates can install without the extra system prompt (Android 12+)."
+  ]
+}

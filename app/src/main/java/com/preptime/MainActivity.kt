@@ -42,12 +42,14 @@ import com.preptime.data.store
 import com.preptime.ui.HomeScreen
 import com.preptime.ui.TimerScreen
 import com.preptime.ui.theme.PrepTheme
+import com.preptime.update.Updater
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         if (savedInstanceState == null) Bell.restoreSavedVolume(this)
+        Updater.start(this)
         // The running-timer pill is a notification; Android 13+ hides it without this permission.
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 0)
