@@ -1,14 +1,14 @@
 [versions]
 agp = "8.13.2"
-kotlin = "2.3.0"
+kotlin = "2.4.21"
 coreKtx = "1.17.0"
 activityCompose = "1.12.2"
 lifecycle = "2.10.0"
-navigationCompose = "2.9.6"
+navigationCompose = "2.10.2"
 composeBom = "2025.12.01"
 materialIcons = "1.7.8"
-datastore = "1.1.7"
-serializationJson = "1.8.1"
+datastore = "1.3.0"
+serializationJson = "1.13.0"
 junit = "4.13.2"
 
 [libraries]
