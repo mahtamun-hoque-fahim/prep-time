@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="docs/banner.png" alt="Prep Time — debate timekeeper">
+</p>
+
+<p align="center">
   <img src="docs/screenshots/launch.jpg" width="220" alt="Prep Time launch screen">
 </p>
 
