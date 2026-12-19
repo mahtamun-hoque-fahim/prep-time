@@ -2,10 +2,6 @@
   <img src="docs/banner.png" alt="Prep Time — debate timekeeper">
 </p>
 
-<p align="center">
-  <img src="docs/screenshots/launch.jpg" width="220" alt="Prep Time launch screen">
-</p>
-
 <h1 align="center">Prep Time</h1>
 <p align="center">
   <img src="https://img.shields.io/github/v/release/mahtamun-hoque-fahim/prep-time?style=flat-square&color=0052FF" alt="Version">
